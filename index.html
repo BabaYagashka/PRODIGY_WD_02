@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prodigy Stopwatch | Task 02</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="stopwatch-container">
+      <h1>Prodigy Stopwatch</h1>
+
+      <div class="timer-display">
+        <span id="minutes">00</span>:<span id="seconds">00</span>:<span
+          id="milliseconds"
+          >00</span
+        >
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn start">Start</button>
+        <button id="pauseBtn" class="btn pause" style="display: none">
+          Pause
+        </button>
+        <button id="stopBtn" class="btn stop" disabled>Stop</button>
+        <button id="lapBtn" class="btn lap" disabled>Lap</button>
+
+        <button id="resetBtn" class="btn reset">Reset</button>
+      </div>
+
+      <div class="laps-container">
+        <h3>Lap Times</h3>
+        <ul id="lapsList"></ul>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

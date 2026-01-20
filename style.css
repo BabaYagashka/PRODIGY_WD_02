@@ -1,0 +1,92 @@
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --primary-blue: #38bdf8;
+    --accent-green: #4ade80;
+    --accent-orange: #f97316;
+    --accent-red: #f87171;
+    --text-white: #f8fafc;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    color: var(--text-white);
+}
+
+.stopwatch-container {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2.5rem;
+    border-radius: 30px;
+    text-align: center;
+    width: 380px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+    font-size: 1.1rem; font-weight: 400; letter-spacing: 4px;
+    text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0.6;
+}
+
+.timer-display {
+    font-size: 4rem; font-weight: 700; margin-bottom: 2.5rem;
+    color: var(--primary-blue);
+    font-variant-numeric: tabular-nums; /* Keeps numbers from jumping */
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    padding: 14px; border: none; border-radius: 12px;
+    font-weight: 600; font-size: 0.95rem; cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:active { transform: scale(0.96); }
+
+.start { background: var(--accent-green); color: #064e3b; }
+.pause { background: #fbbf24; color: #78350f; }
+.stop { background: var(--accent-orange); color: #ffffff; }
+.lap { background: var(--primary-blue); color: #0c4a6e; }
+.reset { 
+    background: var(--card-bg); color: var(--text-white); 
+    grid-column: span 2; border: 1px solid rgba(255,255,255,0.1);
+    margin-top: 5px;
+}
+
+.btn:disabled { opacity: 0.2; cursor: not-allowed; }
+
+.laps-container {
+    margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+}
+
+#lapsList {
+    max-height: 160px; overflow-y: auto; list-style: none;
+    padding-right: 5px; margin-top: 1rem;
+}
+
+#lapsList li {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 15px; margin-bottom: 8px; border-radius: 8px;
+    display: flex; justify-content: space-between; font-size: 0.9rem;
+    border-left: 3px solid var(--primary-blue);
+}
+
+/* Scrollbar */
+#lapsList::-webkit-scrollbar { width: 4px; }
+#lapsList::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
